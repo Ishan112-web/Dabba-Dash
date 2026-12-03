@@ -1,0 +1,169 @@
+[gd_scene load_steps=3 format=3 uid="//uid=gameplay_scene"]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameManager.gd" id="game_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="audio_manager"]
+[ext_resource type="Script" path="res://scripts/gameplay/GameplayController.gd" id="gameplay_controller"]
+
+[node name="Gameplay" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Gameplay"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="UI" type="CanvasLayer" parent="Gameplay"]
+
+[node name="HUD" type="HBoxContainer" parent="UI"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 0.0
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+text = "Level 1"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+custom_minimum_size = Vector2(120, 40)
+
+[node name="StarsContainer" type="HBoxContainer" parent="HUD"]
+alignment = 0
+
+[node name="Star1" type="Label" parent="StarsContainer"]
+text = "☆"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="Star2" type="Label" parent="StarsContainer"]
+text = "☆"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="Star3" type="Label" parent="StarsContainer"]
+text = "☆"
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="SpacerHUD" type="Control" parent="HUD"]
+size_flags_horizontal = 3
+
+[node name="HintsLabel" type="Label" parent="HUD"]
+text = "💡 3"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+custom_minimum_size = Vector2(80, 40)
+
+[node name="UndosLabel" type="Label" parent="HUD"]
+text = "↩️ 3"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+custom_minimum_size = Vector2(80, 40)
+
+[node name="MovesLabel" type="Label" parent="HUD"]
+text = "Moves: 0"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+custom_minimum_size = Vector2(120, 40)
+
+[node name="OrderDisplay" type="VBoxContainer" parent="UI"]
+layout_mode = 3
+anchors_preset = 1
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="OrderLabel" type="Label" parent="OrderDisplay"]
+text = "ORDER"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="OrderItems" type="HBoxContainer" parent="OrderDisplay"]
+alignment = 0
+
+[node name="TiffinGrid" type="GridContainer" parent="UI"]
+layout_mode = 3
+anchors_preset = 12
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+columns = 8
+custom_minimum_size = Vector2(640, 640)
+
+[node name="PiecePalette" type="HBoxContainer" parent="UI"]
+layout_mode = 3
+anchors_preset = 6
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 40.0
+alignment = 1
+custom_minimum_size = Vector2(0, 120)
+
+[node name="ActionBar" type="HBoxContainer" parent="UI"]
+layout_mode = 3
+anchors_preset = 14
+offset_left = 20.0
+offset_top = 0.0
+offset_right = 20.0
+offset_bottom = 20.0
+alignment = 1
+
+[node name="ResetButton" type="Button" parent="ActionBar"]
+text = "RESET"
+custom_minimum_size = Vector2(120, 56)
+theme_override_font_sizes/font_size = 20
+
+[node name="HintButton" type="Button" parent="ActionBar"]
+text = "HINT"
+custom_minimum_size = Vector2(120, 56)
+theme_override_font_sizes/font_size = 20
+
+[node name="DoneButton" type="Button" parent="ActionBar"]
+text = "DONE"
+custom_minimum_size = Vector2(120, 56)
+theme_override_font_sizes/font_size = 20
+
+[node name="PauseMenu" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+visible = false
+
+[node name="PauseOverlay" type="ColorRect" parent="PauseMenu"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0, 0, 0, 0.7)
+
+[node name="PausePanel" type="VBoxContainer" parent="PauseMenu"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 140.0
+offset_top = 400.0
+offset_right = 140.0
+offset_bottom = 400.0
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PausePanel"]
+text = "PAUSED"
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="ResumeButton" type="Button" parent="PausePanel"]
+text = "RESUME"
+custom_minimum_size = Vector2(240, 56)
+theme_override_font_sizes/font_size = 24
+
+[node name="MenuButton" type="Button" parent="PausePanel"]
+text = "MENU"
+custom_minimum_size = Vector2(240, 56)
+theme_override_font_sizes/font_size = 24
+
+[node name="RestartButton" type="Button" parent="PausePanel"]
+text = "RESTART"
+custom_minimum_size = Vector2(240, 56)
+theme_override_font_sizes/font_size = 24
+
+[node name="Script" type="Script" parent="Gameplay"]
+script = ExtResource("gameplay_controller")

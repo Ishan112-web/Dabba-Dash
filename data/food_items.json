@@ -1,0 +1,102 @@
+{
+  "roti": {
+    "id": "roti",
+    "name_en": "Roti",
+    "name_hi": "रोटी",
+    "shape": [[1, 1]],
+    "cells": 2,
+    "color": "#E8A87C",
+    "rotation_states": 2,
+    "sprite": "food/roti.png"
+  },
+  "sabzi": {
+    "id": "sabzi",
+    "name_en": "Sabzi",
+    "name_hi": "सब्जी",
+    "shape": [[1, 1], [1, 1]],
+    "cells": 4,
+    "color": "#7CB342",
+    "rotation_states": 1,
+    "sprite": "food/sabzi.png"
+  },
+  "chutney": {
+    "id": "chutney",
+    "name_en": "Chutney",
+    "name_hi": "चटनी",
+    "shape": [[1]],
+    "cells": 1,
+    "color": "#6D4C41",
+    "rotation_states": 1,
+    "sprite": "food/chutney.png"
+  },
+  "rice": {
+    "id": "rice",
+    "name_en": "Rice",
+    "name_hi": "चावल",
+    "shape": [[1, 1, 1]],
+    "cells": 3,
+    "color": "#F5F5F5",
+    "rotation_states": 2,
+    "sprite": "food/rice.png"
+  },
+  "dal": {
+    "id": "dal",
+    "name_en": "Dal",
+    "name_hi": "दाल",
+    "shape": [[1, 0], [1, 1]],
+    "cells": 3,
+    "color": "#FFB300",
+    "rotation_states": 4,
+    "sprite": "food/dal.png"
+  },
+  "papad": {
+    "id": "papad",
+    "name_en": "Papad",
+    "name_hi": "पापड़",
+    "shape": [[1, 1, 1, 1]],
+    "cells": 4,
+    "color": "#E8A87C",
+    "rotation_states": 2,
+    "sprite": "food/papad.png"
+  },
+  "pickle": {
+    "id": "pickle",
+    "name_en": "Pickle",
+    "name_hi": "अचार",
+    "shape": [[0, 1, 0], [1, 1, 1]],
+    "cells": 4,
+    "color": "#D84315",
+    "rotation_states": 4,
+    "sprite": "food/pickle.png"
+  },
+  "salad": {
+    "id": "salad",
+    "name_en": "Salad",
+    "name_hi": "सलाद",
+    "shape": [[1, 1, 1], [1, 1, 1]],
+    "cells": 6,
+    "color": "#4CAF50",
+    "rotation_states": 2,
+    "sprite": "food/salad.png"
+  },
+  "sweet": {
+    "id": "sweet",
+    "name_en": "Sweet",
+    "name_hi": "मिठाई",
+    "shape": [[1, 1], [1, 1], [0, 1]],
+    "cells": 5,
+    "color": "#EC407A",
+    "rotation_states": 4,
+    "sprite": "food/sweet.png"
+  },
+  "egg": {
+    "id": "egg",
+    "name_en": "Egg",
+    "name_hi": "अंडा",
+    "shape": [[0, 1, 0], [1, 1, 1], [0, 1, 0]],
+    "cells": 5,
+    "color": "#FFEB3B",
+    "rotation_states": 4,
+    "sprite": "food/egg.png"
+  }
+}

@@ -1,0 +1,58 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[android]
+
+package="com.dabbadash.game"
+version_code=1
+version_name="1.0.0"
+min_sdk=24
+target_sdk=34
+permissions=["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"]
+
+[application]
+
+config/name="Dabba Dash"
+run/main_scene="res://scenes/splash.tscn"
+config/features=PackedStringArray("4.7")
+config/icon="res://assets/sprites/ui/icon.png"
+gui/theme/default = "res://assets/ui/theme.tres"
+
+[autoload]
+
+GameManager="*res://scripts/autoload/GameManager.gd"
+SaveManager="*res://scripts/autoload/SaveManager.gd"
+AudioManager="*res://scripts/autoload/AudioManager.gd"
+LocalizationManager="*res://scripts/autoload/LocalizationManager.gd"
+AdManager="*res://scripts/autoload/AdManager.gd"
+FoodDatabase="*res://scripts/data/FoodDatabase.gd"
+LevelData="*res://scripts/data/LevelData.gd"
+Progression="*res://scripts/data/Progression.gd"
+
+[debug]
+
+debug/settings/gdscript/warnings/enable=true
+debug/settings/gdscript/warnings/treat_warnings_as_errors=false
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/stretch/mode="canvas_items"
+window/size/orientation="portrait"
+rendering/texture_filtering/texture_filter="nearest"
+
+[physics]
+
+physics/2d/default_gravity=0.0
+
+[rendering]
+
+rendering/textures/canvas_textures/default_texture_filter=0

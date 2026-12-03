@@ -1,0 +1,18 @@
+[gd_resource type="Theme" load_steps=3 format=3]
+
+[sub_resource type="FontFile" id="font_noto_sans"]
+font_data = ExtResource("1_noto_sans")
+
+[sub_resource type="FontFile" id="font_noto_sans_devanagari"]
+font_data = ExtResource("2_noto_sans_devanagari")
+
+[sub_resource type="Font" id="default_font"]
+font_size = 24
+font_data = SubResource("font_noto_sans")
+fallbacks = [SubResource("font_noto_sans_devanagari")]
+
+[resource]
+default_font = SubResource("default_font")
+
+[ext_resource path="res://assets/fonts/NotoSans-Regular.ttf" type="FontFile" id="1_noto_sans"]
+[ext_resource path="res://assets/fonts/NotoSansDevanagari-Regular.ttf" type="FontFile" id="2_noto_sans_devanagari"]

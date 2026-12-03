@@ -1,0 +1,208 @@
+[gd_scene load_steps=4 format=3 uid="//uid=level_complete_scene"]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameManager.gd" id="game_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="audio_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/LocalizationManager.gd" id="localization_manager"]
+[ext_resource type="Script" path="res://scripts/ui/LevelComplete.gd" id="level_complete_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.12, 0.12, 0.18, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(0, 5)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+bg_color = Color(0.9, 0.6, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.8, 0.5, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0.9, 0.6, 0.2, 0.5)
+shadow_offset = Vector2(0, 3)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyleHover"]
+bg_color = Color(1.0, 0.7, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(1.0, 0.7, 0.3, 0.6)
+shadow_offset = Vector2(0, 4)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="ButtonStylePressed"]
+bg_color = Color(0.7, 0.45, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.6, 0.4, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = false
+
+[sub_resource type="StyleBoxFlat" id="SecondaryButtonStyle"]
+bg_color = Color(0.2, 0.2, 0.25, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="SecondaryButtonStyleHover"]
+bg_color = Color(0.3, 0.3, 0.35, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="LevelComplete" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="BackgroundOverlay" type="ColorRect" parent="LevelComplete"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="VBoxContainer" parent="LevelComplete"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 120.0
+offset_top = 300.0
+offset_right = 120.0
+offset_bottom = 300.0
+alignment = 1
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Title" type="Label" parent="Panel"]
+text = "LEVEL COMPLETE!"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+custom_minimum_size = Vector2(0, 60)
+
+[node name="StarsContainer" type="HBoxContainer" parent="Panel"]
+alignment = 1
+custom_minimum_size = Vector2(0, 80)
+
+[node name="Star1" type="Label" parent="StarsContainer"]
+text = "☆"
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="Star2" type="Label" parent="StarsContainer"]
+text = "☆"
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="Star3" type="Label" parent="StarsContainer"]
+text = "☆"
+theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="PerfectPackLabel" type="Label" parent="Panel"]
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9, 0.7, 0.2, 1)
+visible = false
+custom_minimum_size = Vector2(0, 40)
+
+[node name="RewardsContainer" type="VBoxContainer" parent="Panel"]
+alignment = 1
+custom_minimum_size = Vector2(0, 80)
+
+[node name="CoinsContainer" type="HBoxContainer" parent="RewardsContainer"]
+alignment = 1
+
+[node name="CoinIcon" type="Label" parent="CoinsContainer"]
+text = "💰"
+theme_override_font_sizes/font_size = 28
+
+[node name="CoinsLabel" type="Label" parent="CoinsContainer"]
+text = "+50"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9, 0.7, 0.2, 1)
+
+[node name="StarBonusLabel" type="Label" parent="RewardsContainer"]
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.9, 0.5, 1)
+visible = false
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="Panel"]
+alignment = 1
+custom_minimum_size = Vector2(0, 60)
+
+[node name="NextButton" type="Button" parent="ButtonsContainer"]
+text = "NEXT LEVEL"
+custom_minimum_size = Vector2(280, 60)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("ButtonStyle")
+theme_override_styles/hover = SubResource("ButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="ReplayButton" type="Button" parent="ButtonsContainer"]
+text = "REPLAY"
+custom_minimum_size = Vector2(280, 60)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("SecondaryButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="MenuButton" type="Button" parent="ButtonsContainer"]
+text = "MENU"
+custom_minimum_size = Vector2(280, 52)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("SecondaryButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="DoubleCoinsButton" type="Button" parent="ButtonsContainer"]
+text = "WATCH AD → DOUBLE COINS"
+custom_minimum_size = Vector2(280, 52)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("SecondaryButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+visible = false
+
+[node name="Script" type="Script" parent="LevelComplete"]
+script = ExtResource("level_complete_script")

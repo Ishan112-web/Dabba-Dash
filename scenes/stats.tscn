@@ -1,0 +1,467 @@
+[gd_scene load_steps=4 format=3 uid="//uid=stats_scene"]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameManager.gd" id="game_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="audio_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/LocalizationManager.gd" id="localization_manager"]
+[ext_resource type="Script" path="res://scripts/ui/StatsScreen.gd" id="stats_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.12, 0.12, 0.18, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(0, 5)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="StatCardStyle"]
+bg_color = Color(0.15, 0.15, 0.2, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+bg_color = Color(0.9, 0.6, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.8, 0.5, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyleHover"]
+bg_color = Color(1.0, 0.7, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonStylePressed"]
+bg_color = Color(0.7, 0.45, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.6, 0.4, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[node name="StatsScreen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="BackgroundOverlay" type="ColorRect" parent="StatsScreen"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="VBoxContainer" parent="StatsScreen"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 80.0
+offset_top = 150.0
+offset_right = 80.0
+offset_bottom = 150.0
+alignment = 1
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Title" type="Label" parent="Panel"]
+text = "STATISTICS"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+custom_minimum_size = Vector2(0, 60)
+
+[node name="CloseButton" type="Button" parent="Panel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = -60.0
+offset_top = 10.0
+offset_right = 0.0
+offset_bottom = 60.0
+text = "✕"
+flat = true
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+custom_minimum_size = Vector2(50, 50)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel"]
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 0)
+scroll_horizontal = 0
+scroll_vertical = 1
+
+[node name="StatsContainer" type="VBoxContainer" parent="ScrollContainer"]
+alignment = 1
+
+[node name="OverviewSection" type="VBoxContainer" parent="StatsContainer"]
+alignment = 1
+
+[node name="OverviewHeader" type="Label" parent="OverviewSection"]
+text = "OVERVIEW"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="OverviewGrid" type="GridContainer" parent="OverviewSection"]
+columns = 2
+custom_minimum_size = Vector2(0, 0)
+
+[node name="TotalStarsCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="TotalStarsIcon" type="Label" parent="TotalStarsCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "⭐"
+theme_override_font_sizes/font_size = 48
+
+[node name="TotalStarsValue" type="Label" parent="TotalStarsCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9, 0.7, 0.2, 1)
+
+[node name="TotalStarsLabel" type="Label" parent="TotalStarsCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Total Stars"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="TotalCoinsCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="TotalCoinsIcon" type="Label" parent="TotalCoinsCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "💰"
+theme_override_font_sizes/font_size = 48
+
+[node name="TotalCoinsValue" type="Label" parent="TotalCoinsCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9, 0.7, 0.2, 1)
+
+[node name="TotalCoinsLabel" type="Label" parent="TotalCoinsCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Total Coins"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="LevelsCompletedCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="LevelsCompletedIcon" type="Label" parent="LevelsCompletedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "✓"
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(0.5, 0.8, 0.5, 1)
+
+[node name="LevelsCompletedValue" type="Label" parent="LevelsCompletedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.5, 0.8, 0.5, 1)
+
+[node name="LevelsCompletedLabel" type="Label" parent="LevelsCompletedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Levels Done"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="PerfectPacksCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="PerfectPacksIcon" type="Label" parent="PerfectPacksCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "💎"
+theme_override_font_sizes/font_size = 48
+
+[node name="PerfectPacksValue" type="Label" parent="PerfectPacksCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.5, 0.6, 0.9, 1)
+
+[node name="PerfectPacksLabel" type="Label" parent="PerfectPacksCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Perfect Packs"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="PlayTimeCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="PlayTimeIcon" type="Label" parent="PlayTimeCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "⏱️"
+theme_override_font_sizes/font_size = 48
+
+[node name="PlayTimeValue" type="Label" parent="PlayTimeCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0m"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+
+[node name="PlayTimeLabel" type="Label" parent="PlayTimeCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Play Time"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="HintsUsedCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="HintsUsedIcon" type="Label" parent="HintsUsedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "💡"
+theme_override_font_sizes/font_size = 48
+
+[node name="HintsUsedValue" type="Label" parent="HintsUsedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9, 0.7, 0.5, 1)
+
+[node name="HintsUsedLabel" type="Label" parent="HintsUsedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Hints Used"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="UndosUsedCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="UndosUsedIcon" type="Label" parent="UndosUsedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "↩️"
+theme_override_font_sizes/font_size = 48
+
+[node name="UndosUsedValue" type="Label" parent="UndosUsedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.9, 0.5, 0.7, 1)
+
+[node name="UndosUsedLabel" type="Label" parent="UndosUsedCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Undos Used"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="CurrentLevelCard" type="Panel" parent="OverviewGrid"]
+theme_override_styles/panel = SubResource("StatCardStyle")
+custom_minimum_size = Vector2(0, 100)
+
+[node name="CurrentLevelIcon" type="Label" parent="CurrentLevelCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "📍"
+theme_override_font_sizes/font_size = 48
+
+[node name="CurrentLevelValue" type="Label" parent="CurrentLevelCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "1"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 1)
+
+[node name="CurrentLevelLabel" type="Label" parent="CurrentLevelCard"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 20.0
+offset_bottom = 0.0
+text = "Current Level"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="ProgressSection" type="VBoxContainer" parent="StatsContainer"]
+alignment = 1
+custom_minimum_size = Vector2(0, 40)
+
+[node name="ProgressHeader" type="Label" parent="ProgressSection"]
+text = "CHAPTER PROGRESS"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="ProgressGrid" type="GridContainer" parent="ProgressSection"]
+columns = 1
+custom_minimum_size = Vector2(0, 0)
+
+[node name="BottomButtons" type="HBoxContainer" parent="Panel"]
+alignment = 1
+custom_minimum_size = Vector2(0, 60)
+
+[node name="BackButton" type="Button" parent="BottomButtons"]
+text = "BACK"
+custom_minimum_size = Vector2(200, 56)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("ButtonStyle")
+theme_override_styles/hover = SubResource("ButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="Script" type="Script" parent="StatsScreen"]
+script = ExtResource("stats_script")

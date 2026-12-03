@@ -1,0 +1,105 @@
+[gd_scene load_steps=4 format=3 uid="//uid=level_select_scene"]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameManager.gd" id="game_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="audio_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/LocalizationManager.gd" id="localization_manager"]
+[ext_resource type="Script" path="res://scripts/ui/LevelSelect.gd" id="level_select_script"]
+
+[sub_resource type="StyleBoxFlat" id="LevelButtonStyle"]
+bg_color = Color(0.15, 0.15, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="LevelButtonStyleHover"]
+bg_color = Color(0.25, 0.25, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="LevelButtonStyleLocked"]
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.3, 0.35, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ChapterHeaderStyle"]
+bg_color = Color(0.12, 0.12, 0.18, 1)
+border_width_bottom = 1
+border_color = Color(0.9, 0.6, 0.2, 0.5)
+
+[node name="LevelSelect" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="LevelSelect"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="UI" type="VBoxContainer" parent="LevelSelect"]
+layout_mode = 3
+anchors_preset = 15
+alignment = 1
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+alignment = 0
+custom_minimum_size = Vector2(0, 80)
+
+[node name="BackButton" type="Button" parent="TopBar"]
+text = "←"
+flat = true
+theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(60, 60)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="Title" type="Label" parent="TopBar"]
+text = "LEVELS"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+size_flags_horizontal = 3
+
+[node name="CoinsContainer" type="HBoxContainer" parent="TopBar"]
+alignment = 2
+
+[node name="CoinIcon" type="Label" parent="CoinsContainer"]
+text = "💰"
+theme_override_font_sizes/font_size = 24
+
+[node name="CoinsLabel" type="Label" parent="CoinsContainer"]
+text = "0"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9, 0.7, 0.2, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI"]
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 0)
+scroll_horizontal = 0
+scroll_vertical = 1
+
+[node name="LevelsGrid" type="GridContainer" parent="ScrollContainer"]
+columns = 5
+custom_minimum_size = Vector2(960, 0)
+
+[node name="Script" type="Script" parent="LevelSelect"]
+script = ExtResource("level_select_script")

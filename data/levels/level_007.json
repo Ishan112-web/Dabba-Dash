@@ -1,0 +1,18 @@
+{
+  "level_id": 7,
+  "chapter": "home_kitchen",
+  "title_en": "Blocked Corner",
+  "title_hi": "ब्लॉक्ड कोना",
+  "order": [
+    {"food_id": "roti", "quantity": 2},
+    {"food_id": "pickle", "quantity": 1}
+  ],
+  "compartments": [
+    {"x": 1, "y": 1, "w": 5, "h": 4}
+  ],
+  "blocked_cells": [[3, 2], [3, 3], [4, 2]],
+  "move_limit": 10,
+  "par_moves": 3,
+  "tutorial": null,
+  "hint_cost": 10
+}

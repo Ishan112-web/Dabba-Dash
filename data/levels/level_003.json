@@ -1,0 +1,17 @@
+{
+  "level_id": 3,
+  "chapter": "home_kitchen",
+  "title_en": "Two Rotis",
+  "title_hi": "दो रोटियाँ",
+  "order": [
+    {"food_id": "roti", "quantity": 2}
+  ],
+  "compartments": [
+    {"x": 1, "y": 2, "w": 6, "h": 2}
+  ],
+  "blocked_cells": [],
+  "move_limit": 10,
+  "par_moves": 2,
+  "tutorial": "multiple",
+  "hint_cost": 10
+}

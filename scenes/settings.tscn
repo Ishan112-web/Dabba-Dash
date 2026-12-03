@@ -1,0 +1,345 @@
+[gd_scene load_steps=4 format=3 uid="//uid=settings_scene"]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameManager.gd" id="game_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="audio_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/LocalizationManager.gd" id="localization_manager"]
+[ext_resource type="Script" path="res://scripts/ui/SettingsMenu.gd" id="settings_script"]
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.12, 0.12, 0.18, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(0, 5)
+shadow_size = 15
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+bg_color = Color(0.9, 0.6, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.8, 0.5, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyleHover"]
+bg_color = Color(1.0, 0.7, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="ButtonStylePressed"]
+bg_color = Color(0.7, 0.45, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.6, 0.4, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="DangerButtonStyle"]
+bg_color = Color(0.8, 0.3, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.7, 0.2, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="DangerButtonStyleHover"]
+bg_color = Color(0.9, 0.4, 0.4, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.8, 0.3, 0.3, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="SliderStyle"]
+bg_color = Color(0.2, 0.2, 0.25, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="SliderGrabberStyle"]
+bg_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_offset = Vector2(0, 2)
+shadow_size = 4
+
+[node name="SettingsMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="BackgroundOverlay" type="ColorRect" parent="SettingsMenu"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0, 0, 0, 0.8)
+
+[node name="Panel" type="VBoxContainer" parent="SettingsMenu"]
+layout_mode = 3
+anchors_preset = 9
+offset_left = 100.0
+offset_top = 200.0
+offset_right = 100.0
+offset_bottom = 200.0
+alignment = 1
+theme_override_styles/panel = SubResource("PanelStyle")
+
+[node name="Title" type="Label" parent="Panel"]
+text = "SETTINGS"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+custom_minimum_size = Vector2(0, 60)
+
+[node name="CloseButton" type="Button" parent="Panel"]
+layout_mode = 2
+anchors_preset = 9
+offset_left = -60.0
+offset_top = 10.0
+offset_right = 0.0
+offset_bottom = 60.0
+text = "✕"
+flat = true
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+custom_minimum_size = Vector2(50, 50)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel"]
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 0)
+scroll_horizontal = 0
+scroll_vertical = 1
+
+[node name="SettingsContainer" type="VBoxContainer" parent="ScrollContainer"]
+alignment = 1
+
+[node name="AudioSection" type="VBoxContainer" parent="SettingsContainer"]
+alignment = 1
+
+[node name="AudioHeader" type="Label" parent="AudioSection"]
+text = "AUDIO"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="SoundFXContainer" type="HBoxContainer" parent="AudioSection"]
+alignment = 1
+custom_minimum_size = Vector2(0, 50)
+
+[node name="SoundFXLabel" type="Label" parent="SoundFXContainer"]
+text = "Sound Effects"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+size_flags_horizontal = 3
+
+[node name="SoundFXToggle" type="CheckButton" parent="SoundFXContainer"]
+text = ""
+custom_minimum_size = Vector2(60, 36)
+theme_override_styles/on = SubResource("ButtonStyle")
+theme_override_styles/off = SubResource("SliderStyle")
+
+[node name="MusicContainer" type="HBoxContainer" parent="AudioSection"]
+alignment = 1
+custom_minimum_size = Vector2(0, 50)
+
+[node name="MusicLabel" type="Label" parent="MusicContainer"]
+text = "Music"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+size_flags_horizontal = 3
+
+[node name="MusicToggle" type="CheckButton" parent="MusicContainer"]
+text = ""
+custom_minimum_size = Vector2(60, 36)
+theme_override_styles/on = SubResource("ButtonStyle")
+theme_override_styles/off = SubResource("SliderStyle")
+
+[node name="SoundVolumeContainer" type="VBoxContainer" parent="AudioSection"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 60)
+
+[node name="SoundVolumeLabel" type="Label" parent="SoundVolumeContainer"]
+text = "Sound Volume: 100%"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="SoundVolumeSlider" type="HSlider" parent="SoundVolumeContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+custom_minimum_size = Vector2(400, 30)
+theme_override_styles/slider = SubResource("SliderStyle")
+theme_override_styles/grabber = SubResource("SliderGrabberStyle")
+theme_override_styles/grabber_highlight = SubResource("SliderGrabberStyle")
+
+[node name="MusicVolumeContainer" type="VBoxContainer" parent="AudioSection"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 60)
+
+[node name="MusicVolumeLabel" type="Label" parent="MusicVolumeContainer"]
+text = "Music Volume: 50%"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="MusicVolumeSlider" type="HSlider" parent="MusicVolumeContainer"]
+min_value = 0.0
+max_value = 1.0
+step = 0.1
+value = 0.5
+custom_minimum_size = Vector2(400, 30)
+theme_override_styles/slider = SubResource("SliderStyle")
+theme_override_styles/grabber = SubResource("SliderGrabberStyle")
+theme_override_styles/grabber_highlight = SubResource("SliderGrabberStyle")
+
+[node name="Separator1" type="HSeparator" parent="SettingsContainer"]
+custom_minimum_size = Vector2(0, 20)
+
+[node name="GameplaySection" type="VBoxContainer" parent="SettingsContainer"]
+alignment = 1
+
+[node name="GameplayHeader" type="Label" parent="GameplaySection"]
+text = "GAMEPLAY"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="HapticsContainer" type="HBoxContainer" parent="GameplaySection"]
+alignment = 1
+custom_minimum_size = Vector2(0, 50)
+
+[node name="HapticsLabel" type="Label" parent="HapticsContainer"]
+text = "Haptic Feedback"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+size_flags_horizontal = 3
+
+[node name="HapticsToggle" type="CheckButton" parent="HapticsContainer"]
+text = ""
+custom_minimum_size = Vector2(60, 36)
+theme_override_styles/on = SubResource("ButtonStyle")
+theme_override_styles/off = SubResource("SliderStyle")
+
+[node name="LanguageContainer" type="HBoxContainer" parent="GameplaySection"]
+alignment = 1
+custom_minimum_size = Vector2(0, 50)
+
+[node name="LanguageLabel" type="Label" parent="LanguageContainer"]
+text = "Language"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+size_flags_horizontal = 3
+
+[node name="LanguageButton" type="Button" parent="LanguageContainer"]
+text = "EN"
+custom_minimum_size = Vector2(120, 44)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("ButtonStyle")
+theme_override_styles/hover = SubResource("ButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="Separator2" type="HSeparator" parent="SettingsContainer"]
+custom_minimum_size = Vector2(0, 20)
+
+[node name="AccountSection" type="VBoxContainer" parent="SettingsContainer"]
+alignment = 1
+
+[node name="AccountHeader" type="Label" parent="AccountSection"]
+text = "ACCOUNT"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.6, 0.2, 1)
+custom_minimum_size = Vector2(0, 40)
+
+[node name="RemoveAdsContainer" type="HBoxContainer" parent="AccountSection"]
+alignment = 1
+custom_minimum_size = Vector2(0, 50)
+
+[node name="RemoveAdsLabel" type="Label" parent="RemoveAdsContainer"]
+text = "Remove Ads"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+size_flags_horizontal = 3
+
+[node name="RemoveAdsButton" type="Button" parent="RemoveAdsContainer"]
+text = "PURCHASE"
+custom_minimum_size = Vector2(140, 44)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("ButtonStyle")
+theme_override_styles/hover = SubResource("ButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="ResetProgressContainer" type="HBoxContainer" parent="AccountSection"]
+alignment = 1
+custom_minimum_size = Vector2(0, 50)
+
+[node name="ResetProgressLabel" type="Label" parent="ResetProgressContainer"]
+text = "Reset All Progress"
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+size_flags_horizontal = 3
+
+[node name="ResetProgressButton" type="Button" parent="ResetProgressContainer"]
+text = "RESET"
+custom_minimum_size = Vector2(140, 44)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("DangerButtonStyle")
+theme_override_styles/hover = SubResource("DangerButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="VersionContainer" type="HBoxContainer" parent="SettingsContainer"]
+alignment = 1
+custom_minimum_size = Vector2(0, 40)
+
+[node name="VersionLabel" type="Label" parent="VersionContainer"]
+text = "Version 1.0.0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+size_flags_horizontal = 3
+
+[node name="Script" type="Script" parent="SettingsMenu"]
+script = ExtResource("settings_script")

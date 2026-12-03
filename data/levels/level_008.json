@@ -1,0 +1,18 @@
+{
+  "level_id": 8,
+  "chapter": "home_kitchen",
+  "title_en": "Move Limit",
+  "title_hi": "मूव लिमिट",
+  "order": [
+    {"food_id": "rice", "quantity": 1},
+    {"food_id": "salad", "quantity": 1}
+  ],
+  "compartments": [
+    {"x": 2, "y": 2, "w": 4, "h": 4}
+  ],
+  "blocked_cells": [],
+  "move_limit": 3,
+  "par_moves": 2,
+  "tutorial": null,
+  "hint_cost": 10
+}

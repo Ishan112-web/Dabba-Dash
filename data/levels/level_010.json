@@ -1,0 +1,20 @@
+{
+  "level_id": 10,
+  "chapter": "home_kitchen",
+  "title_en": "Perfect Pack",
+  "title_hi": "परफेक्ट पैक",
+  "order": [
+    {"food_id": "roti", "quantity": 2},
+    {"food_id": "sabzi", "quantity": 1},
+    {"food_id": "chutney", "quantity": 1},
+    {"food_id": "pickle", "quantity": 1}
+  ],
+  "compartments": [
+    {"x": 1, "y": 1, "w": 6, "h": 4}
+  ],
+  "blocked_cells": [],
+  "move_limit": 8,
+  "par_moves": 5,
+  "tutorial": null,
+  "hint_cost": 10
+}

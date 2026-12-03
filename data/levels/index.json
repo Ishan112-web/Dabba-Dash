@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "home_kitchen",
+      "name_en": "Home Kitchen",
+      "name_hi": "घर की रसोई",
+      "levels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    {
+      "id": "school_tiffin",
+      "name_en": "School Tiffin",
+      "name_hi": "स्कूल टिफिन",
+      "levels": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+    },
+    {
+      "id": "office_lunch",
+      "name_en": "Office Lunch",
+      "name_hi": "ऑफिस लंच",
+      "levels": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+    },
+    {
+      "id": "festival_feast",
+      "name_en": "Festival Feast",
+      "name_hi": "त्योहार दावत",
+      "levels": [46, 47, 48, 49, 50]
+    }
+  ],
+  "levels": {
+    "1": "levels/level_001.json",
+    "2": "levels/level_002.json",
+    "3": "levels/level_003.json",
+    "4": "levels/level_004.json",
+    "5": "levels/level_005.json",
+    "6": "levels/level_006.json",
+    "7": "levels/level_007.json",
+    "8": "levels/level_008.json",
+    "9": "levels/level_009.json",
+    "10": "levels/level_010.json"
+  }
+}

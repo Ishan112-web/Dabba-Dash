@@ -1,0 +1,17 @@
+{
+  "level_id": 2,
+  "chapter": "home_kitchen",
+  "title_en": "Turn It",
+  "title_hi": "इसे घुमाओ",
+  "order": [
+    {"food_id": "roti", "quantity": 1}
+  ],
+  "compartments": [
+    {"x": 2, "y": 2, "w": 2, "h": 4}
+  ],
+  "blocked_cells": [],
+  "move_limit": 10,
+  "par_moves": 1,
+  "tutorial": "rotate",
+  "hint_cost": 10
+}

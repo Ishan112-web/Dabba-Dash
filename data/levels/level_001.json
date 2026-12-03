@@ -1,0 +1,17 @@
+{
+  "level_id": 1,
+  "chapter": "home_kitchen",
+  "title_en": "First Tiffin",
+  "title_hi": "पहला टिफिन",
+  "order": [
+    {"food_id": "roti", "quantity": 1}
+  ],
+  "compartments": [
+    {"x": 2, "y": 2, "w": 4, "h": 2}
+  ],
+  "blocked_cells": [],
+  "move_limit": 10,
+  "par_moves": 1,
+  "tutorial": "drag_place",
+  "hint_cost": 10
+}

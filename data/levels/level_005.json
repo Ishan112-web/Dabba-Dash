@@ -1,0 +1,18 @@
+{
+  "level_id": 5,
+  "chapter": "home_kitchen",
+  "title_en": "Tight Fit",
+  "title_hi": "तंग फिट",
+  "order": [
+    {"food_id": "rice", "quantity": 1},
+    {"food_id": "dal", "quantity": 1}
+  ],
+  "compartments": [
+    {"x": 2, "y": 2, "w": 4, "h": 3}
+  ],
+  "blocked_cells": [],
+  "move_limit": 8,
+  "par_moves": 2,
+  "tutorial": null,
+  "hint_cost": 10
+}

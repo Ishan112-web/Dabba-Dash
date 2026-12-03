@@ -1,0 +1,33 @@
+# Godot-specific ignores
+.godot/
+*.import
+*.translation
+*.cfg.bak
+*.uid
+
+# Build artifacts
+builds/
+export/
+
+# OS/Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sln
+*.suo
+
+# Logs
+*.log
+
+# Development docs (not needed for the game)
+CONTEXT.md
+DABBA_DASH_GAME_SPEC.md
+GODOT_INSTALL.md
+PLAN.md
+PROGRESS.md

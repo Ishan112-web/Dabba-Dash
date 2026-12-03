@@ -1,0 +1,293 @@
+[gd_scene load_steps=4 format=3 uid="//uid=main_menu_scene"]
+
+[ext_resource type="Script" path="res://scripts/autoload/GameManager.gd" id="game_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="audio_manager"]
+[ext_resource type="Script" path="res://scripts/autoload/LocalizationManager.gd" id="localization_manager"]
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="main_menu_script"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
+bg_color = Color(0.2, 0.2, 0.25, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_offset = Vector2(0, 3)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyleHover"]
+bg_color = Color(0.9, 0.6, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.8, 0.5, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = true
+shadow_color = Color(0.9, 0.6, 0.2, 0.5)
+shadow_offset = Vector2(0, 4)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="ButtonStylePressed"]
+bg_color = Color(0.7, 0.45, 0.15, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.6, 0.4, 0.1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_enabled = false
+
+[sub_resource type="StyleBoxFlat" id="ButtonStyleDisabled"]
+bg_color = Color(0.15, 0.15, 0.2, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.3, 0.3, 0.35, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+
+[sub_resource type="StyleBoxFlat" id="SecondaryButtonStyle"]
+bg_color = Color(0.15, 0.15, 0.2, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="SecondaryButtonStyleHover"]
+bg_color = Color(0.25, 0.25, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.9, 0.6, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+
+[sub_resource type="StyleBoxFlat" id="LanguageButtonStyle"]
+bg_color = Color(0.1, 0.1, 0.15, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="MainMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="MainMenu"]
+layout_mode = 3
+anchors_preset = 15
+color = Color(0.08, 0.08, 0.12, 1)
+
+[node name="BackgroundPattern" type="TextureRect" parent="MainMenu"]
+layout_mode = 3
+anchors_preset = 15
+texture = null
+modulate = Color(1, 1, 1, 0.03)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu"]
+layout_mode = 3
+anchors_preset = 15
+alignment = 1
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer"]
+alignment = 0
+
+[node name="SpacerLeft" type="Control" parent="TopBar"]
+custom_minimum_size = Vector2(20, 0)
+
+[node name="Title" type="Label" parent="TopBar"]
+text = "DABBA DASH"
+horizontal_alignment = 0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.95, 0.95, 1, 1)
+
+[node name="SpacerMiddle" type="Control" parent="TopBar"]
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="TopBar"]
+text = "⚙️"
+flat = true
+theme_override_font_sizes/font_size = 28
+custom_minimum_size = Vector2(56, 56)
+theme_override_styles/normal = SubResource("LanguageButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="StatsButton" type="Button" parent="TopBar"]
+text = "📊"
+flat = true
+theme_override_font_sizes/font_size = 28
+custom_minimum_size = Vector2(56, 56)
+theme_override_styles/normal = SubResource("LanguageButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="SpacerRight" type="Control" parent="TopBar"]
+custom_minimum_size = Vector2(20, 0)
+
+[node name="Spacer1" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_vertical = 1
+
+[node name="Logo" type="Label" parent="VBoxContainer"]
+text = "🍱"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 120
+
+[node name="Spacer2" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+text = ""
+custom_minimum_size = Vector2(320, 72)
+theme_override_styles/normal = SubResource("ButtonStyle")
+theme_override_styles/hover = SubResource("ButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+theme_override_styles/focus = SubResource("ButtonStyleHover")
+
+[node name="PlayButtonLabel" type="Label" parent="PlayButton"]
+layout_mode = 3
+anchors_preset = 15
+text = "🎮  PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 0
+
+[node name="Spacer3" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+
+[node name="LevelsButton" type="Button" parent="VBoxContainer"]
+text = ""
+custom_minimum_size = Vector2(320, 72)
+theme_override_styles/normal = SubResource("SecondaryButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+theme_override_styles/focus = SubResource("SecondaryButtonStyleHover")
+
+[node name="LevelsButtonLabel" type="Label" parent="LevelsButton"]
+layout_mode = 3
+anchors_preset = 15
+text = "📋  LEVELS"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+mouse_filter = 0
+
+[node name="Spacer4" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+
+[node name="DailyButton" type="Button" parent="VBoxContainer"]
+text = ""
+custom_minimum_size = Vector2(320, 72)
+theme_override_styles/normal = SubResource("SecondaryButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+theme_override_styles/focus = SubResource("SecondaryButtonStyleHover")
+disabled = true
+
+[node name="DailyButtonLabel" type="Label" parent="DailyButton"]
+layout_mode = 3
+anchors_preset = 15
+text = "🏆  DAILY CHALLENGE"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+mouse_filter = 0
+
+[node name="Spacer5" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 16)
+
+[node name="CustomizeButton" type="Button" parent="VBoxContainer"]
+text = ""
+custom_minimum_size = Vector2(320, 72)
+theme_override_styles/normal = SubResource("SecondaryButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+theme_override_styles/focus = SubResource("SecondaryButtonStyleHover")
+disabled = true
+
+[node name="CustomizeButtonLabel" type="Label" parent="CustomizeButton"]
+layout_mode = 3
+anchors_preset = 15
+text = "🎨  CUSTOMIZE"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+mouse_filter = 0
+
+[node name="Spacer6" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+size_flags_vertical = 1
+
+[node name="LanguageToggle" type="HBoxContainer" parent="VBoxContainer"]
+alignment = 1
+
+[node name="LanguageLabel" type="Label" parent="LanguageToggle"]
+text = ""
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.7, 0.7, 0.8, 1)
+
+[node name="LanguageButton" type="Button" parent="LanguageToggle"]
+text = ""
+custom_minimum_size = Vector2(120, 44)
+theme_override_styles/normal = SubResource("LanguageButtonStyle")
+theme_override_styles/hover = SubResource("SecondaryButtonStyleHover")
+theme_override_styles/pressed = SubResource("ButtonStylePressed")
+
+[node name="LanguageButtonLabel" type="Label" parent="LanguageButton"]
+layout_mode = 3
+anchors_preset = 15
+text = "EN"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+mouse_filter = 0
+
+[node name="Spacer7" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+
+[node name="VersionLabel" type="Label" parent="VBoxContainer"]
+text = "v1.0.0"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+
+[node name="Script" type="Script" parent="MainMenu"]
+script = ExtResource("main_menu_script")
